@@ -1,0 +1,22 @@
+{
+  "name": "Arihant Pub Work With Abhishek",
+  "short_name": "Arihant Field",
+  "description": "Smart Field Operations Engine for Arihant Publications — FOR, CBSE, PKN territory search",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0A0A",
+  "theme_color": "#E8500A",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "productivity"],
+  "lang": "en-IN",
+  "scope": "./",
+  "prefer_related_applications": false
+}

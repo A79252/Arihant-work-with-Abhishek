@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="38" fill="#0A0A0A"/>
+  <rect width="192" height="192" rx="38" fill="url(#bg)"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="192" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A0800"/>
+      <stop offset="100%" stop-color="#0A0A0A"/>
+    </linearGradient>
+    <linearGradient id="og" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6B2B"/>
+      <stop offset="100%" stop-color="#C43F06"/>
+    </linearGradient>
+  </defs>
+  <!-- Book pages left -->
+  <path d="M40 130 Q55 60 96 55 Q96 55 96 140 Q75 138 40 130Z" fill="url(#og)" opacity="0.9"/>
+  <!-- Book pages right -->
+  <path d="M152 130 Q137 60 96 55 Q96 55 96 140 Q117 138 152 130Z" fill="#E8500A" opacity="0.75"/>
+  <!-- Book spine -->
+  <rect x="93" y="55" width="6" height="85" rx="3" fill="#FF8040"/>
+  <!-- Glow -->
+  <ellipse cx="96" cy="55" rx="18" ry="12" fill="#FF9040" opacity="0.6"/>
+  <!-- Bottom base -->
+  <path d="M38 132 Q96 143 154 132 L154 138 Q96 150 38 138Z" fill="url(#og)" opacity="0.5"/>
+</svg>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#E8500A" />
+  <meta name="description" content="Arihant Publications Field Operations - Smart Search & Verification Engine" />
+  <title>ABHISHEK PAL WORK WITH ARIHANT</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+
+  <!-- jsPDF for export -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <!-- Fuse.js for fuzzy search -->
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="light-mode" id="body">
+
+  <!-- ═══════════════════════════════════════════════
+       SPLASH SCREEN
+  ═══════════════════════════════════════════════ -->
+  <div id="splash-screen">
+    <div class="splash-inner">
+      <div class="splash-logo">
+        <div class="splash-logo-icon">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <div class="splash-brand">
+          <span class="splash-arihant">ABHISHEK</span>
+          <span class="splash-sub"></span>
+        </div>
+      </div>
+      <div class="splash-title">Work With ARIHANT</div>
+      <div class="splash-loader">
+        <div class="splash-bar"></div>
+      </div>
+      <div class="splash-tagline">Smart Field Operations Engine</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════ -->
+  <header id="main-header">
+    <div class="header-inner">
+      <!-- Logo Block -->
+      <div class="header-logo" id="logo-btn" role="button" tabindex="0" aria-label="Go to Home">
+        <div class="logo-icon-wrap">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-arihant">ABHISHEK</span>
+          <span class="logo-app"> Work With ARIHANT</span>
+        </div>
+      </div>
+
+      <!-- Header Controls -->
+      <div class="header-controls">
+        <button class="ctrl-btn" id="dark-toggle" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+          <i class="fas fa-moon" id="dark-icon"></i>
+        </button>
+        <button class="ctrl-btn" id="stats-btn" title="Statistics" aria-label="View Statistics">
+          <i class="fas fa-chart-bar"></i>
+        </button>
+        <button class="ctrl-btn" id="help-btn" title="Help" aria-label="Help">
+          <i class="fas fa-question-circle"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Global Search Bar -->
+    <div class="header-search-wrap">
+      <div class="search-container" id="search-container">
+        <div class="search-icon-left">
+          <i class="fas fa-search" id="search-icon-main"></i>
+        </div>
+        <input
+          type="text"
+          id="global-search"
+          class="global-search-input"
+          placeholder="Search FOR, City, Territory, Executive…"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="Global Search"
+          aria-autocomplete="list"
+          aria-controls="search-suggestions"
+        />
+        <div class="search-actions">
+          <button class="search-action-btn" id="voice-btn" title="Voice Search" aria-label="Voice Search">
+            <i class="fas fa-microphone" id="voice-icon"></i>
+          </button>
+          <button class="search-action-btn" id="clear-btn" title="Clear Search" aria-label="Clear Search" style="display:none">
+            <i class="fas fa-times"></i>
+          </button>
+          <button class="search-submit-btn" id="search-btn" aria-label="Search">
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Suggestions Dropdown -->
+      <ul class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Search Suggestions"></ul>
+    </div>
+
+    <!-- Search Chips -->
+    <div class="search-chips" id="search-chips">
+      <span class="chip-label">Quick:</span>
+      <button class="chip" data-query="Meerut">Meerut</button>
+      <button class="chip" data-query="Dehradun">Dehradun</button>
+      <button class="chip" data-query="Saharanpur">Saharanpur</button>
+      <button class="chip" data-query="Moradabad">Moradabad</button>
+      <button class="chip" data-query="Roorkee">Roorkee</button>
+      <button class="chip" data-query="CBSE">CBSE</button>
+      <button class="chip" data-query="PKN">PKN</button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════
+       VOICE SEARCH OVERLAY
+  ═══════════════════════════════════════════════ -->
+  <div id="voice-overlay" class="voice-overlay hidden" role="dialog" aria-modal="true" aria-label="Voice Search">
+    <div class="voice-inner">
+      <div class="voice-pulse-ring"></div>
+      <div class="voice-mic-circle">
+        <i class="fas fa-microphone"></i>
+      </div>
+      <p class="voice-status" id="voice-status">Listening…</p>
+      <p class="voice-transcript" id="voice-transcript"></p>
+      <button class="voice-cancel" id="voice-cancel">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- ─── HOME DASHBOARD ─── -->
+    <section id="home-section" class="section active">
+      <div class="container">
+
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+          <div class="hero-text">
+            <h1 class="hero-title">Smart Field Operations</h1>
+            <p class="hero-subtitle">Search FOR accounts, territories & executives across Publication, CBSE and PKN channels.</p>
+          </div>
+          <div class="hero-stats-row">
+            <div class="hero-stat">
+              <span class="hero-stat-num" id="stat-for">33</span>
+              <span class="hero-stat-label">FOR Accounts</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num" id="stat-cities">20+</span>
+              <span class="hero-stat-label">Cities</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num" id="stat-exec">10</span>
+              <span class="hero-stat-label">Executives</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num" id="stat-channels">3</span>
+              <span class="hero-stat-label">Channels</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Tabs -->
+        <div class="tab-bar" id="tab-bar" role="tablist">
+          <button class="tab active" data-tab="all" role="tab" aria-selected="true">All</button>
+          <button class="tab" data-tab="for" role="tab" aria-selected="false">FOR Accounts</button>
+          <button class="tab" data-tab="publication" role="tab" aria-selected="false">Publication</button>
+          <button class="tab" data-tab="cbse" role="tab" aria-selected="false">CBSE</button>
+          <button class="tab" data-tab="pkn" role="tab" aria-selected="false">PKN</button>
+          <button class="tab" data-tab="executives" role="tab" aria-selected="false">Executives</button>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="cards-grid" id="cards-grid" aria-live="polite"></div>
+
+      </div>
+    </section>
+
+    <!-- ─── RESULTS SECTION ─── -->
+    <section id="results-section" class="section">
+      <div class="container">
+        <div class="results-header">
+          <button class="back-btn" id="back-btn" aria-label="Back to Home">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+          <div class="results-meta">
+            <span id="results-query-label" class="results-query"></span>
+            <span id="results-count" class="results-count"></span>
+          </div>
+          <div class="results-actions">
+            <button class="action-btn" id="export-pdf-btn" title="Export to PDF" aria-label="Export to PDF">
+              <i class="fas fa-file-pdf"></i> PDF
+            </button>
+            <button class="action-btn" id="copy-all-btn" title="Copy All Results" aria-label="Copy All Results">
+              <i class="fas fa-copy"></i> Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Results List -->
+        <div id="results-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       DETAIL MODAL
+  ═══════════════════════════════════════════════ -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Account Details</h2>
+        <div class="modal-header-actions">
+          <button class="modal-action-btn" id="modal-copy" title="Copy Details" aria-label="Copy Details">
+            <i class="fas fa-copy"></i>
+          </button>
+          <button class="modal-action-btn" id="modal-pdf" title="Export PDF" aria-label="Export PDF">
+            <i class="fas fa-file-pdf"></i>
+          </button>
+          <button class="modal-close-btn" id="modal-close" aria-label="Close Modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       STATS MODAL
+  ═══════════════════════════════════════════════ -->
+  <div id="stats-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="stats-modal-title">
+    <div class="modal-backdrop" id="stats-modal-backdrop"></div>
+    <div class="modal-box modal-box-wide">
+      <div class="modal-header">
+        <h2 class="modal-title" id="stats-modal-title"><i class="fas fa-chart-bar"></i> Database Statistics</h2>
+        <button class="modal-close-btn" id="stats-modal-close" aria-label="Close Stats">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="stats-body"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       HELP MODAL
+  ═══════════════════════════════════════════════ -->
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-backdrop" id="help-modal-backdrop"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="help-modal-title"><i class="fas fa-question-circle"></i> How to Use</h2>
+        <button class="modal-close-btn" id="help-modal-close" aria-label="Close Help">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="help-body">
+        <div class="help-grid">
+          <div class="help-card">
+            <div class="help-card-icon"><i class="fas fa-search"></i></div>
+            <h3>Search by FOR Name</h3>
+            <p>Type account name like <strong>Ravi BD</strong> or <strong>Ravi Book Distributor</strong></p>
+            <div class="help-examples">
+              <span class="ex-chip">Garg P/B</span>
+              <span class="ex-chip">Garg Pustak Bhandar</span>
+              <span class="ex-chip">Bandhu B/D</span>
+            </div>
+          </div>
+          <div class="help-card">
+            <div class="help-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h3>Search by City</h3>
+            <p>Type city name to see all accounts and territories for that city</p>
+            <div class="help-examples">
+              <span class="ex-chip">Meerut</span>
+              <span class="ex-chip">Dehradun</span>
+              <span class="ex-chip">Roorkee CBSE</span>
+            </div>
+          </div>
+          <div class="help-card">
+            <div class="help-card-icon"><i class="fas fa-user-tie"></i></div>
+            <h3>Search by Executive</h3>
+            <p>Find all territories managed by an executive</p>
+            <div class="help-examples">
+              <span class="ex-chip">Sachin Sir</span>
+              <span class="ex-chip">Anchit Chauhan</span>
+            </div>
+          </div>
+          <div class="help-card">
+            <div class="help-card-icon"><i class="fas fa-tags"></i></div>
+            <h3>Search by Channel</h3>
+            <p>Filter by channel type for territory info</p>
+            <div class="help-examples">
+              <span class="ex-chip">Meerut CBSE</span>
+              <span class="ex-chip">Dehradun PKN</span>
+              <span class="ex-chip">Saharanpur Pub</span>
+            </div>
+          </div>
+          <div class="help-card">
+            <div class="help-card-icon"><i class="fas fa-microphone"></i></div>
+            <h3>Voice Search</h3>
+            <p>Tap the microphone icon and speak your query naturally</p>
+          </div>
+          <div class="help-card">
+            <div class="help-card-icon"><i class="fas fa-file-pdf"></i></div>
+            <h3>Export Results</h3>
+            <p>Export any search result to PDF or copy to clipboard instantly</p>
+          </div>
+        </div>
+        <div class="abbreviation-table-wrap">
+          <h3 class="abbr-title">Abbreviation Guide</h3>
+          <table class="abbr-table">
+            <thead><tr><th>Short</th><th>Full Form</th></tr></thead>
+            <tbody>
+              <tr><td>B/D</td><td>Book Distributor</td></tr>
+              <tr><td>P/B</td><td>Pustak Bhandar</td></tr>
+              <tr><td>B/C</td><td>Book Center</td></tr>
+              <tr><td>B/A</td><td>Book Agency</td></tr>
+              <tr><td>B/S</td><td>Book Store</td></tr>
+              <tr><td>B/P</td><td>Book Point</td></tr>
+              <tr><td>N/A</td><td>News Agency</td></tr>
+              <tr><td>L/P</td><td>Learning Place</td></tr>
+              <tr><td>P/K</td><td>Pustak Kendra</td></tr>
+              <tr><td>P.L.M</td><td>Pvt. Ltd. Mktg.</td></tr>
+              <tr><td>Pub</td><td>Publication</td></tr>
+              <tr><td>PKN</td><td>Prakasan</td></tr>
+              <tr><td>CBSE</td><td>CBSE Channel</td></tr>
+              <tr><td>ESD</td><td>Education Store & Distributor</td></tr>
+              <tr><td>CSD</td><td>Canteen Store Department</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       TOAST NOTIFICATION
+  ═══════════════════════════════════════════════ -->
+  <div id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       PWA INSTALL BANNER
+  ═══════════════════════════════════════════════ -->
+  <div id="install-banner" class="install-banner hidden">
+    <div class="install-inner">
+      <i class="fas fa-download install-icon"></i>
+      <div class="install-text">
+        <strong>Install App</strong>
+        <span>Add to home screen for offline access</span>
+      </div>
+      <button class="install-btn" id="install-btn">Install</button>
+      <button class="install-dismiss" id="install-dismiss" aria-label="Dismiss">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════ -->
+  <footer id="main-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <i class="fas fa-book-open"></i>
+        <span>MAKE BY Abhishek</span>
+      </div>
+      <div class="footer-meta">
+        <span>Field Operations Engine</span>
+        <span class="footer-dot">·</span>
+        <span>v1.0.0</span>
+        <span class="footer-dot">·</span>
+        <span id="footer-time"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/database.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
